@@ -14,7 +14,7 @@ import {
 import { LAWS } from '../src/laws.ts';
 
 // Change this once you have your final domain (or set SITE_URL in Vercel/Netlify env).
-const SITE = (process.env.SITE_URL || 'https://inhand-salary.vercel.app').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://salary-inhand.vercel.app').replace(/\/$/, '');
 const TODAY = new Date().toISOString().slice(0, 10);
 const TAX_YEAR = '2026-27';
 
