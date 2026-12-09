@@ -1,6 +1,10 @@
 export type Lang = 'en' | 'hi' | 'hinglish';
 
 const en = {
+  viewDetails: 'View details',
+  allSalaries: 'Salary table',
+  privacyPolicy: 'Privacy Policy',
+  disclaimerLink: 'Disclaimer and Terms',
   lawsTitle: 'Laws and rules applied',
   lawsIntro: 'Every figure on this page is calculated under the following Indian statutes and rules, as applicable to Tax Year 2026-27.',
   lawsNote: 'Provisions of the Income-tax Act, 2025 are referred to by their former 1961 Act section numbers for familiarity.',
@@ -90,6 +94,10 @@ const en = {
 type Dict = typeof en;
 
 const hi: Dict = {
+  viewDetails: 'विवरण देखें',
+  allSalaries: 'सैलरी तालिका',
+  privacyPolicy: 'गोपनीयता नीति',
+  disclaimerLink: 'अस्वीकरण और शर्तें',
   lawsTitle: 'लागू कानून और नियम',
   lawsIntro: 'इस पेज की हर गणना कर वर्ष 2026-27 पर लागू निम्नलिखित भारतीय कानूनों और नियमों के अनुसार की गई है।',
   lawsNote: 'आयकर अधिनियम, 2025 के प्रावधानों को सुविधा के लिए 1961 अधिनियम की पुरानी धारा संख्या से बताया गया है।',
@@ -177,6 +185,10 @@ const hi: Dict = {
 };
 
 const hinglish: Dict = {
+  viewDetails: 'Details dekho',
+  allSalaries: 'Salary table',
+  privacyPolicy: 'Privacy Policy',
+  disclaimerLink: 'Disclaimer aur Terms',
   lawsTitle: 'Laagu kanoon aur rules',
   lawsIntro: 'Is page ki har calculation Tax Year 2026-27 par laagu in Indian laws aur rules ke hisaab se hoti hai.',
   lawsNote: 'Income-tax Act, 2025 ke provisions ko aasaani ke liye 1961 Act ke purane section numbers se bataya gaya hai.',

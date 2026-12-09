@@ -150,8 +150,13 @@ function renderShell() {
   </section>
 `;
   const foot = document.getElementById('app-footer');
-  if (foot) foot.textContent = t.disclaimer;
+  if (foot) foot.innerHTML = `<nav class="legal-links" aria-label="Site">
+      <a href="/salary/">${esc(t.allSalaries)}</a><a href="/privacy/">${esc(t.privacyPolicy)}</a><a href="/disclaimer/">${esc(t.disclaimerLink)}</a>
+    </nav><p>${esc(t.disclaimer)}</p>`;
+  const bar = document.getElementById('mbar');
+  if (bar) bar.innerHTML = `<div><small>${esc(t.monthlyInHand)}</small><b id="mbarAmt"></b></div><button type="button" data-goto-results>${esc(t.viewDetails)}</button>`;
   renderResults();
+  watchHero();
 }
 
 const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
@@ -332,6 +337,9 @@ function renderResults() {
   </div>`;
 
   animateAmount(document.getElementById('bigAmt')!, curBest);
+  const mAmt = document.getElementById('mbarAmt');
+  if (mAmt) mAmt.textContent = inr(curBest);
+  watchHero();
 
   document.getElementById('wa')!.onclick = () => {
     const text = fill(t.shareText, { ctc: words(state.input.ctc, state.lang), inhand: inr(curBest) });
@@ -383,6 +391,22 @@ app.addEventListener('click', (e) => {
     app.querySelectorAll<HTMLInputElement>('input[data-k="ctc"]').forEach(x => { x.value = b.dataset.ctc!; });
     history.replaceState(null, '', shareUrl());
     renderResults();
+  }
+});
+
+// Bottom result bar for phones: visible only while the result card is off screen.
+let heroObserver: IntersectionObserver | null = null;
+function watchHero() {
+  const hero = document.querySelector('.hero');
+  const bar = document.getElementById('mbar');
+  if (!hero || !bar || !('IntersectionObserver' in window)) return;
+  heroObserver?.disconnect();
+  heroObserver = new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting), { threshold: 0 });
+  heroObserver.observe(hero);
+}
+document.addEventListener('click', (e) => {
+  if ((e.target as HTMLElement).closest('[data-goto-results]')) {
+    document.querySelector('.hero')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 });
 

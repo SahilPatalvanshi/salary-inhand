@@ -1,0 +1,14 @@
+{
+  "name": "In-Hand Salary Calculator 2026-27",
+  "short_name": "In-Hand Salary",
+  "description": "Monthly take-home pay from CTC under the Labour Codes and the Income-tax Act, 2025.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f4fb",
+  "theme_color": "#1e1b4b",
+  "lang": "en-IN",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

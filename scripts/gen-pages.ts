@@ -70,7 +70,7 @@ const CSS = `
 *{box-sizing:border-box}html{background:var(--bg);color:var(--text)}body{margin:0}
 .wrap{max-width:880px;margin:0 auto;padding:16px}
 a{color:var(--accent)}nav.crumbs{font-size:.82rem;color:var(--muted);margin:6px 0 14px}nav.crumbs a{text-decoration:none}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}.top>a:last-child{white-space:nowrap;font-size:.9rem;font-weight:600}
 .brand{font-weight:800;text-decoration:none;color:var(--text);display:flex;gap:8px;align-items:center}
 .brand span{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--hero1);color:#fcd34d}
 h1{font-size:clamp(1.4rem,4vw,2rem);letter-spacing:-.02em;margin:0 0 12px;line-height:1.2}
@@ -80,13 +80,13 @@ h2{font-size:1.15rem;margin:28px 0 10px}
 .answer p{margin:6px 0 0;line-height:1.55;color:#e0e7ff}
 .answer .hi{margin-top:10px;font-size:.95rem;color:#fde68a}
 .cta{display:inline-block;margin-top:14px;background:#fff;color:#1e1b4b;font-weight:800;padding:10px 16px;border-radius:12px;text-decoration:none}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
 th{text-align:left;color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;padding:6px 4px}
-td{padding:8px 4px;border-top:1px solid var(--line)}td:not(:first-child),th:not(:first-child){text-align:right}
+td{padding:8px 4px;border-top:1px solid var(--line)}td:first-child a{white-space:nowrap}td:not(:first-child),th:not(:first-child){text-align:right}
 tr.neg td:not(:first-child){color:var(--neg)}tr.total td{font-weight:800;color:var(--pos);border-top:2px solid var(--text)}
 tr.hl td{background:var(--soft);font-weight:700}
-.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px}
 .kv div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
 .kv b{display:block;font-size:1.2rem;margin-top:2px}.kv small{color:var(--muted);font-size:.78rem}
 ul.links{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
@@ -94,7 +94,24 @@ ul.links a{display:block;border:1px solid var(--line);background:var(--card);bor
 details{border-top:1px solid var(--line);padding:10px 0}summary{font-weight:700;cursor:pointer}details p{color:var(--muted);line-height:1.6;margin:8px 0 0}
 p.note{color:var(--muted);font-size:.85rem;line-height:1.55}
 ol{padding-left:20px}.laws ol{margin:0;padding-left:20px}.laws li{padding:8px 0;border-top:1px solid var(--line)}.laws li:first-child{border-top:0}.laws h3{font-size:.95rem;margin:0}.laws .cite{margin:2px 0 4px;font-size:.8rem;color:var(--accent);font-weight:600}.laws li p{margin:0;color:var(--muted);line-height:1.55;font-size:.9rem}
-footer{text-align:center;color:var(--muted);font-size:.78rem;padding:30px 8px 40px}
+footer{text-align:center;color:var(--muted);font-size:.78rem;padding:30px 8px calc(40px + env(safe-area-inset-bottom));line-height:1.6}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-bottom:8px}footer nav a{font-weight:600;text-decoration:none}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}a,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.prose h2{margin-top:26px}.prose p,.prose li{line-height:1.65;color:var(--text)}.prose ul{padding-left:20px}.prose .lead{color:var(--muted)}
+.summary{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;line-height:1.6}
+@media (max-width:640px){
+.wrap{padding:12px}
+h1{font-size:1.4rem}h2{font-size:1.05rem;margin:22px 0 8px}
+.answer{padding:16px;border-radius:16px}.answer .big{font-size:2.3rem}
+.cta{display:block;text-align:center;min-height:44px;padding:12px 16px}
+.card{padding:12px}
+table{font-size:.82rem}td{padding:8px 3px}th{padding:6px 3px;font-size:.7rem}
+ul.links a{padding:8px 14px}
+summary{min-height:40px;display:flex;align-items:center}
+.top .brand{font-size:.95rem}
+}
+@media (max-width:360px){table{font-size:.76rem}.answer .big{font-size:2rem}}
 `;
 
 function layout(opts: { path: string; title: string; description: string; body: string; jsonld: object[] }) {
@@ -102,7 +119,7 @@ function layout(opts: { path: string; title: string; description: string; body: 
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>${esc(opts.title)}</title>
 <meta name="description" content="${esc(opts.description)}" />
 <link rel="canonical" href="${url(opts.path)}" />
@@ -111,17 +128,27 @@ function layout(opts: { path: string; title: string; description: string; body: 
 <meta property="og:description" content="${esc(opts.description)}" />
 <meta property="og:url" content="${url(opts.path)}" />
 <meta property="og:type" content="article" />
+<meta property="og:locale" content="en_IN" />
 <meta name="twitter:card" content="summary" />
-<meta name="theme-color" content="#1e1b4b" />
+<meta name="theme-color" content="#f5f4fb" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0b0b17" media="(prefers-color-scheme: dark)" />
+<meta name="format-detection" content="telephone=no" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/favicon.svg" />
+<link rel="manifest" href="/manifest.webmanifest" />
 ${THEME_SCRIPT}
 <link rel="stylesheet" href="/salary/seo.css" />
 ${opts.jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
 </head>
 <body><div class="wrap">
 <header class="top"><a class="brand" href="/"><span>₹</span>In-Hand Salary Calculator</a><a href="/salary/">All salaries</a></header>
+<main>
 ${opts.body}
-<footer>Estimates for Tax Year ${TAX_YEAR} (Income-tax Act 2025 &amp; Rules 2026) and the new Labour Codes. Not tax advice. Updated ${TODAY}.</footer>
+</main>
+<footer>
+<nav aria-label="Site"><a href="/">Calculator</a><a href="/salary/">Salary table</a><a href="/privacy/">Privacy Policy</a><a href="/disclaimer/">Disclaimer and Terms</a></nav>
+Estimates for Tax Year ${TAX_YEAR} under the Income-tax Act, 2025, the Income-tax Rules, 2026 and the Labour Codes. Not tax, legal or financial advice. Updated ${TODAY}.
+</footer>
 </div></body></html>`;
 }
 
@@ -259,7 +286,7 @@ ${lawsHtml()}
     jsonld: [
       faqLd(faqs),
       breadcrumb([['Home', '/'], ['Salaries', '/salary/'], [label, slug(lpa)]]),
-      { '@context': 'https://schema.org', '@type': 'WebPage', name: `${label} In-Hand Salary 2026`, url: url(slug(lpa)), dateModified: TODAY, inLanguage: 'en-IN', citation: LEGISLATION },
+      { '@context': 'https://schema.org', '@type': 'WebPage', name: `${label} In-Hand Salary 2026`, url: url(slug(lpa)), dateModified: TODAY, inLanguage: 'en-IN', citation: LEGISLATION, speakable: { '@type': 'SpeakableSpecification', cssSelector: ['#answer'] } },
     ],
   });
 }
@@ -298,6 +325,63 @@ ${lawsHtml()}
   });
 }
 
+// ---------- legal pages ----------
+const SITE_NAME = 'In-Hand Salary Calculator';
+
+function legalPage(path: string, title: string, description: string, hindi: string, sections: [string, string][]): string {
+  const body = `
+<nav class="crumbs"><a href="/">Home</a> / ${esc(title)}</nav>
+<article class="prose">
+<h1>${esc(title)}</h1>
+<p class="lead">Effective date: ${TODAY}. Applies to ${esc(SITE)} and all of its pages.</p>
+<p class="summary" lang="hi">${esc(hindi)}</p>
+${sections.map(([h, html]) => `<h2>${esc(h)}</h2>\n${html}`).join('\n')}
+</article>`;
+  return layout({
+    path, title: `${title} | ${SITE_NAME}`, description, body,
+    jsonld: [
+      breadcrumb([['Home', '/'], [title, path]]),
+      { '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: url(path), description, dateModified: TODAY, inLanguage: 'en-IN', isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE}/` } },
+    ],
+  });
+}
+
+function privacyPage(): string {
+  return legalPage('/privacy/', 'Privacy Policy',
+    `How ${SITE_NAME} handles your information. Calculations run in your browser and no personal data is collected or stored on our servers.`,
+    'सारांश: यह वेबसाइट आपकी कोई व्यक्तिगत जानकारी एकत्र, सेव या साझा नहीं करती। सारी गणना आपके ब्राउज़र में होती है। केवल भाषा और थीम की पसंद आपके डिवाइस पर सेव होती है।',
+    [
+      ['Summary', `<p>${SITE_NAME} does not ask for, collect, store or sell personal data. The salary figures you enter are processed entirely inside your browser and are not sent to us or to any third party.</p>`],
+      ['What information do we collect?', `<p>None. We do not run accounts, sign-up forms, contact forms or databases. Values such as CTC, rent and deductions stay on your device.</p>`],
+      ['What is stored on your device?', `<p>Two preferences are saved in your browser's local storage so the site remembers them on your next visit:</p><ul><li><code>inhand.lang</code>: your language choice (English, Hindi or Hinglish)</li><li><code>inhand.theme</code>: light or dark mode</li></ul><p>We do not set cookies. You can remove these preferences at any time by clearing site data in your browser settings.</p>`],
+      ['What happens when I share a result?', `<p>When you copy a link or share on WhatsApp, the values you entered are added to the part of the link after the <code>#</code> symbol. Browsers do not send this part to our servers, but anyone you share the link with can see those values. WhatsApp's own privacy policy applies to messages you send through it.</p>`],
+      ['Does the hosting provider collect data?', `<p>The website is served by a third-party hosting provider. Like most web servers, the provider may automatically process technical data such as IP address, browser type and request time in server logs, for security and to deliver the pages. This processing is governed by the hosting provider's privacy policy. We do not use these logs to identify individuals.</p>`],
+      ['Do you use analytics or advertising?', `<p>No analytics, tracking pixels or advertising scripts are used at present. If this changes, this policy will be updated before such tools are enabled.</p>`],
+      ['Your rights under Indian law', `<p>Because we do not collect personal data, we hold no personal data about you to access, correct or erase under the Digital Personal Data Protection Act, 2023. You remain in full control of the preferences stored in your own browser.</p>`],
+      ['Children', `<p>The website is intended for working adults. It does not knowingly collect any information from children.</p>`],
+      ['Changes to this policy', `<p>We may update this policy from time to time. The effective date at the top of this page shows when it was last revised. Continued use of the website after a change means you accept the updated policy.</p>`],
+    ]);
+}
+
+function disclaimerPage(): string {
+  return legalPage('/disclaimer/', 'Disclaimer and Terms of Use',
+    `${SITE_NAME} provides estimates for information only. It is not tax, legal or financial advice, and the operators accept no liability for its use.`,
+    'महत्वपूर्ण: यह वेबसाइट केवल जानकारी और अनुमान के लिए है, यह कर, कानूनी या वित्तीय सलाह नहीं है। गणना में किसी भी त्रुटि या इसके उपयोग से होने वाले किसी भी नुकसान के लिए वेबसाइट के संचालक जिम्मेदार नहीं हैं। कोई भी निर्णय लेने से पहले चार्टर्ड अकाउंटेंट या अपने HR से पुष्टि करें।',
+    [
+      ['Acceptance of these terms', `<p>By using ${SITE_NAME} you agree to these terms. If you do not agree, please do not use the website.</p>`],
+      ['Information only, not professional advice', `<p>All calculations, tables, explanations and summaries of law on this website are general information. They are not tax, legal, financial, investment or payroll advice, and they do not create any professional or advisory relationship. For decisions about your salary, tax regime, investments or tax filing, consult a qualified Chartered Accountant, tax practitioner or your employer's HR or payroll team.</p>`],
+      ['Estimates may differ from your actual salary', `<p>Results are estimates based on standard assumptions. Your actual take-home pay can differ because of your employer's salary structure, PF and gratuity policy, reimbursements, perquisites, other income, the state you work in, tax deducted at source, and the timing of payments.</p>`],
+      ['Accuracy of laws and rates', `<p>The website applies the laws listed on each page, including the Income-tax Act, 2025, the Income-tax Rules, 2026, the Code on Wages, 2019 and the Code on Social Security, 2020, as understood from publicly available information on the effective date. Laws, rules, rates and official interpretations can change, and the website may not reflect every change immediately. Always verify against official government sources.</p>`],
+      ['No warranty', `<p>The website is provided on an "as is" and "as available" basis, without any warranty, express or implied, including warranties of accuracy, completeness, reliability, availability or fitness for a particular purpose.</p>`],
+      ['Limitation of liability', `<p>To the maximum extent permitted by law, the owners and operators of ${SITE_NAME} shall not be responsible or liable for any loss or damage of any kind, whether direct, indirect, incidental, special or consequential, including tax demands, interest, penalties, lost savings or decisions taken, arising out of or in connection with the use of, or reliance on, this website or its content. You use the website entirely at your own risk.</p>`],
+      ['No government affiliation', `<p>${SITE_NAME} is an independent website. It is not affiliated with, endorsed by or connected to the Government of India, the Income Tax Department, the Central Board of Direct Taxes, the Ministry of Labour and Employment, the Employees' Provident Fund Organisation or any state government.</p>`],
+      ['Acceptable use', `<p>You agree not to misuse the website, interfere with its operation, or attempt to gain unauthorised access to its systems.</p>`],
+      ['Links to other websites', `<p>Links to third-party services such as WhatsApp are provided for convenience. We are not responsible for their content, policies or practices.</p>`],
+      ['Governing law', `<p>These terms are governed by the laws of India.</p>`],
+      ['Changes to these terms', `<p>We may revise these terms at any time. The effective date at the top of this page shows the latest version. Continued use of the website after a change means you accept the revised terms.</p>`],
+    ]);
+}
+
 // ---------- home page injection ----------
 function injectHome() {
   const file = join(DIST, 'index.html');
@@ -320,17 +404,18 @@ function injectHome() {
 </section>`;
   html = html.replace('<!--SEO_STATIC-->', section);
   const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'In-Hand Salary Calculator 2026-27', url: `${SITE}/`, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, inLanguage: ['en-IN', 'hi-IN'], citation: LEGISLATION };
-  html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(app)}</script>\n</head>`);
+  const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: `${SITE}/`, inLanguage: ['en-IN', 'hi-IN'] };
+  html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(app)}</script>\n<script type="application/ld+json">${JSON.stringify(site)}</script>\n</head>`);
   html = html.replace('</head>', `<link rel="canonical" href="${SITE}/" />\n<script type="application/ld+json">${JSON.stringify(faqLd(homeFaqs))}</script>\n</head>`);
   writeFileSync(file, html, 'utf8');
 }
 
 // ---------- sitemap / robots / llms.txt ----------
 function extras() {
-  const paths = ['/', '/salary/', ...LPAS.map(slug)];
+  const paths = ['/', '/salary/', ...LPAS.map(slug), '/privacy/', '/disclaimer/'];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paths.map(p => `  <url><loc>${url(p)}</loc><lastmod>${TODAY}</lastmod><changefreq>monthly</changefreq><priority>${p === '/' ? '1.0' : p === '/salary/' ? '0.9' : '0.7'}</priority></url>`).join('\n')}
+${paths.map(p => `  <url><loc>${url(p)}</loc><lastmod>${TODAY}</lastmod><changefreq>monthly</changefreq><priority>${p === '/' ? '1.0' : p === '/salary/' ? '0.9' : p === '/privacy/' || p === '/disclaimer/' ? '0.3' : '0.7'}</priority></url>`).join('\n')}
 </urlset>
 `);
   write('robots.txt', `User-agent: *
@@ -378,6 +463,8 @@ ${lines}
 ## Pages
 - Calculator: ${url('/')}
 - CTC to in-hand table (3 LPA to 1 crore): ${url('/salary/')}
+- Privacy Policy: ${url('/privacy/')}
+- Disclaimer and Terms of Use: ${url('/disclaimer/')}
 - Per-salary pages follow the pattern ${SITE}/salary/<N>-lpa-in-hand/ for N = 3…50, 60, 75, 100.
 
 ## Assumptions
@@ -389,6 +476,8 @@ ${ASSUMPTIONS}
 write('salary/seo.css', CSS.trim());
 for (const l of LPAS) write(join(slug(l), 'index.html'), lpaPage(l));
 write('salary/index.html', hubPage());
+write('privacy/index.html', privacyPage());
+write('disclaimer/index.html', disclaimerPage());
 injectHome();
 extras();
 console.log(`SEO pages generated: ${LPAS.length} salary pages + hub, sitemap, robots, llms.txt (site: ${SITE})`);
